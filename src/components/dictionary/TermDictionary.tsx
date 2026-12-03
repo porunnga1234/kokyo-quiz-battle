@@ -17,6 +17,7 @@ import {
   getAllUnits,
 } from '../../lib/quizUtils';
 import type { QuestionMastery } from '../../types/storage';
+import { WrongChoicesExplanation } from '../WrongChoicesExplanation';
 
 interface TermDictionaryProps {
   reviewList: string[];
@@ -279,6 +280,14 @@ export function TermDictionary({
                     <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {q.explanation}
                     </p>
+
+                    <div className="pt-1">
+                      <WrongChoicesExplanation
+                        question={q}
+                        defaultOpen={false}
+                        compact
+                      />
+                    </div>
                   </div>
 
                   {/* Review List Toggle */}

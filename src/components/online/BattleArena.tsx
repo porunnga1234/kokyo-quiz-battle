@@ -18,6 +18,7 @@ import { getAnswerTimeLimitMs, getQuestionById } from '../../lib/quizUtils';
 import { audioEngine } from '../../lib/audio';
 import { READING_GRACE_MS } from '../../lib/onlineRoomService';
 import { AnswerInputArea } from '../AnswerInputArea';
+import { WrongChoicesExplanation } from '../WrongChoicesExplanation';
 import { RoomChat } from './RoomChat';
 import {
   ANSWER_FORMAT_LABELS,
@@ -572,6 +573,12 @@ export function BattleArena({
                 {question.explanation}
               </p>
             </div>
+
+            <WrongChoicesExplanation
+              question={question}
+              submittedAnswer={round.lastSubmittedAnswer}
+              defaultOpen={round.lastOutcome !== 'correct'}
+            />
 
             {isHost ? (
               <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:p-0 dark:border-slate-800/90 dark:bg-slate-950/95">

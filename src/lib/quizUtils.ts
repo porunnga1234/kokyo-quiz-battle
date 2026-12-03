@@ -1,12 +1,27 @@
 import rawQuestions from '../data/questions.json';
+import rawChoiceExplanations from '../data/choiceExplanations.json';
 import type { Question } from '../types/question';
 import type { AnswerFormat } from '../types/room';
 
 export const ALL_QUESTIONS: Question[] = rawQuestions as Question[];
+const CHOICE_EXPLANATIONS: Record<string, string> =
+  rawChoiceExplanations as Record<string, string>;
 
 const QUESTION_MAP = new Map<string, Question>(
   ALL_QUESTIONS.map((q) => [q.id, q])
 );
+
+const ANSWER_EXPLANATION_MAP = new Map<string, string>();
+for (const q of ALL_QUESTIONS) {
+  if (!ANSWER_EXPLANATION_MAP.has(q.answer)) {
+    ANSWER_EXPLANATION_MAP.set(q.answer, q.explanation);
+  }
+  for (const alias of q.aliases ?? []) {
+    if (!ANSWER_EXPLANATION_MAP.has(alias)) {
+      ANSWER_EXPLANATION_MAP.set(alias, q.explanation);
+    }
+  }
+}
 
 export function getQuestionById(id: string): Question | undefined {
   return QUESTION_MAP.get(id);
@@ -183,4 +198,24 @@ export function downloadQuestionsJson(): void {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export interface ChoiceExplanationItem {
+  choice: string;
+  explanation: string;
+}
+
+/** Return explanations for all wrong (distractor) choices of a question */
+export function getWrongChoiceExplanations(
+  question: Question
+): ChoiceExplanationItem[] {
+  return question.choices
+    .filter((c) => c !== question.answer)
+    .map((choice) => ({
+      choice,
+      explanation:
+        CHOICE_EXPLANATIONS[choice] ??
+        ANSWER_EXPLANATION_MAP.get(choice) ??
+        'この問題の正解とは異なる用語・概念です。',
+    }));
 }

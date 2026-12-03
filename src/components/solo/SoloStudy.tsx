@@ -29,6 +29,7 @@ import {
 } from '../../lib/quizUtils';
 import { audioEngine } from '../../lib/audio';
 import { AnswerInputArea } from '../AnswerInputArea';
+import { WrongChoicesExplanation } from '../WrongChoicesExplanation';
 import type { AnswerFormat } from '../../types/room';
 import type { Question } from '../../types/question';
 import type { QuestionMastery } from '../../types/storage';
@@ -555,6 +556,11 @@ export function SoloStudy({
                   </p>
                 </div>
 
+                <WrongChoicesExplanation
+                  question={currentQuestion}
+                  defaultOpen={false}
+                />
+
                 {/* 3-Stage Self-Grading */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -647,6 +653,12 @@ export function SoloStudy({
                   {currentQuestion.explanation}
                 </p>
               </div>
+
+              <WrongChoicesExplanation
+                question={currentQuestion}
+                submittedAnswer={lastResult.submitted}
+                defaultOpen={lastResult.outcome !== 'correct'}
+              />
 
               <button
                 type="button"
