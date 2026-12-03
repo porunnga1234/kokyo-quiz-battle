@@ -16,6 +16,6 @@ dist/
 .idea/
 
 # Symlinks / staged uploads
-upload/
-questions.json
-SPEC.md
+/upload/
+/questions.json
+/SPEC.md
