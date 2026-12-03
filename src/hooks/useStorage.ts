@@ -54,20 +54,24 @@ export function useStorage() {
   }, []);
 
   const recordAnswerResult = useCallback(
-    (questionId: string, isCorrect: boolean) => {
+    (questionId: string, outcome: 'correct' | 'fuzzy' | 'wrong') => {
       setState((prev) => {
         const current = prev.mastery[questionId] ?? {
           correct: 0,
           wrong: 0,
+          streak: 0,
           lastAnsweredAt: 0,
         };
+        const nextStreak =
+          outcome === 'correct' ? (current.streak ?? 0) + 1 : 0;
         return {
           ...prev,
           mastery: {
             ...prev.mastery,
             [questionId]: {
-              correct: current.correct + (isCorrect ? 1 : 0),
-              wrong: current.wrong + (isCorrect ? 0 : 1),
+              correct: current.correct + (outcome === 'correct' ? 1 : 0),
+              wrong: current.wrong + (outcome === 'wrong' ? 1 : 0),
+              streak: nextStreak,
               lastAnsweredAt: Date.now(),
             },
           },

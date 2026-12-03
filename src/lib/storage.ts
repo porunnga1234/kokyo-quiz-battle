@@ -45,7 +45,23 @@ export function loadStorageState(): UserStorageState {
         : [],
       mastery:
         parsed.mastery && typeof parsed.mastery === 'object'
-          ? parsed.mastery
+          ? Object.fromEntries(
+              Object.entries(parsed.mastery).map(([qid, m]) => [
+                qid,
+                {
+                  correct: typeof m?.correct === 'number' ? m.correct : 0,
+                  wrong: typeof m?.wrong === 'number' ? m.wrong : 0,
+                  streak:
+                    typeof m?.streak === 'number'
+                      ? m.streak
+                      : (m?.correct ?? 0) >= 2 && (m?.correct ?? 0) > (m?.wrong ?? 0)
+                        ? 2
+                        : 0,
+                  lastAnsweredAt:
+                    typeof m?.lastAnsweredAt === 'number' ? m.lastAnsweredAt : 0,
+                },
+              ])
+            )
           : {},
     };
     return merged;

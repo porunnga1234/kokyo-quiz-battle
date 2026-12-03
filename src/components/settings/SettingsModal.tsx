@@ -1,6 +1,15 @@
 import { useState } from 'react';
-import { X, Copy, Check, Upload, Download, Database } from 'lucide-react';
+import {
+  X,
+  Copy,
+  Check,
+  Upload,
+  Download,
+  Database,
+  FileJson,
+} from 'lucide-react';
 import { isFirebaseConfigured, missingFirebaseEnvVars } from '../../lib/firebase';
+import { ALL_QUESTIONS, downloadQuestionsJson } from '../../lib/quizUtils';
 
 interface SettingsModalProps {
   open: boolean;
@@ -57,10 +66,10 @@ export function SettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm dark:bg-slate-950/80">
-      <div className="animate-feedback-pop w-full max-w-lg space-y-5 rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
+      <div className="animate-feedback-pop max-h-[90dvh] w-full max-w-lg space-y-5 overflow-y-auto rounded-2xl bg-white p-6 shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            設定・データ引き継ぎ
+            データ管理・JSON出力・引き継ぎ
           </h2>
           <button
             type="button"
@@ -69,6 +78,29 @@ export function SettingsModal({
             aria-label="閉じる"
           >
             <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* One-Click questions.json Download */}
+        <div className="space-y-2.5 rounded-xl bg-sky-50/70 p-4 ring-1 ring-sky-200 dark:bg-cyan-500/10 dark:ring-cyan-500/30">
+          <div className="flex items-center gap-2 text-xs font-bold text-sky-900 dark:text-cyan-200">
+            <FileJson className="h-4 w-4 text-sky-600 dark:text-cyan-400" />
+            <span>問題データ JSON 出力（全{ALL_QUESTIONS.length}問）</span>
+          </div>
+          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            現在収録されている全{ALL_QUESTIONS.length}問をそのまま{' '}
+            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-sky-700 dark:bg-slate-950 dark:text-cyan-300">
+              questions.json
+            </code>{' '}
+            としてワンクリックでダウンロードできます。
+          </p>
+          <button
+            type="button"
+            onClick={downloadQuestionsJson}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 py-2.5 text-xs font-extrabold text-white shadow-xs transition hover:bg-sky-500 active:scale-[0.98] dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+          >
+            <Download className="h-4 w-4" />
+            <span>questions.json をダウンロード（全{ALL_QUESTIONS.length}問）</span>
           </button>
         </div>
 

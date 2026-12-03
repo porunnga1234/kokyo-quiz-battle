@@ -170,3 +170,17 @@ export function getAnswerTimeLimitMs(
   const len = question ? Array.from(question.panelAnswer).length : 8;
   return Math.min(25000, 12000 + Math.max(0, len - 10) * 450);
 }
+
+/** Download embedded questions.json as a formatted JSON file */
+export function downloadQuestionsJson(): void {
+  const json = JSON.stringify(ALL_QUESTIONS, null, 2) + '\n';
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'questions.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}

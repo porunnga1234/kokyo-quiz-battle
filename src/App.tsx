@@ -5,6 +5,7 @@ import { RoomLobby } from './components/online/RoomLobby';
 import { BattleArena } from './components/online/BattleArena';
 import { BattleResult } from './components/online/BattleResult';
 import { SoloStudy } from './components/solo/SoloStudy';
+import { TermDictionary } from './components/dictionary/TermDictionary';
 import { SettingsModal } from './components/settings/SettingsModal';
 import { useStorage } from './hooks/useStorage';
 import { useOnlineRoom } from './hooks/useOnlineRoom';
@@ -112,7 +113,7 @@ export default function App() {
               onLeave={online.leave}
             />
           )
-        ) : (
+        ) : activeTab === 'solo' ? (
           <SoloStudy
             initialMode={soloInitialMode}
             reviewList={storage.reviewList}
@@ -121,6 +122,13 @@ export default function App() {
             onRemoveFromReviewList={removeFromReviewList}
             onClearReviewList={clearReviewList}
             onRecordAnswer={recordAnswerResult}
+          />
+        ) : (
+          <TermDictionary
+            reviewList={storage.reviewList}
+            mastery={storage.mastery}
+            onAddToReviewList={addToReviewList}
+            onRemoveFromReviewList={removeFromReviewList}
           />
         )}
       </main>

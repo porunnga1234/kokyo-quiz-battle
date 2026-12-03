@@ -1,6 +1,8 @@
 export interface QuestionMastery {
   correct: number;
   wrong: number;
+  /** Consecutive correct answers; >= 2 counts as mastered */
+  streak: number;
   lastAnsweredAt: number;
 }
 
