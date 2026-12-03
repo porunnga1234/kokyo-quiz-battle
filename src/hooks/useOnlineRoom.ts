@@ -5,6 +5,7 @@ import {
   subscribeToRoom,
   updateRoomSettings as rtdbUpdateRoomSettings,
   setRoomVisibility as rtdbSetRoomVisibility,
+  sendChatMessage as rtdbSendChatMessage,
   subscribeToPublicRooms,
   type PublicRoomSummary,
   startGame as rtdbStartGame,
@@ -199,6 +200,39 @@ export function useOnlineRoom(playerId: string) {
     [roomCode, isDemoMode]
   );
 
+  const sendChat = useCallback(
+    async (text: string) => {
+      if (!roomCode || !room) return;
+      const cleanText = text.trim().slice(0, 140);
+      if (!cleanText) return;
+      const myName = room.players?.[playerId]?.name ?? 'プレイヤー';
+
+      if (isDemoMode) {
+        const id = `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        setRoom((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            chat: {
+              ...(prev.chat ?? {}),
+              [id]: {
+                id,
+                playerId,
+                playerName: myName,
+                text: cleanText,
+                timestamp: Date.now(),
+              },
+            },
+          };
+        });
+        return;
+      }
+
+      await rtdbSendChatMessage(roomCode, playerId, myName, cleanText);
+    },
+    [roomCode, room, playerId, isDemoMode]
+  );
+
   const startMatch = useCallback(
     async (settings: RoomSettings) => {
       if (!roomCode) return;
@@ -340,6 +374,7 @@ export function useOnlineRoom(playerId: string) {
     startDemoRoom,
     updateSettings,
     updateVisibility,
+    sendChat,
     startMatch,
     buzz,
     submitAnswer,

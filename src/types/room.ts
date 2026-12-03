@@ -58,6 +58,14 @@ export interface RoomRoundState {
 
 export type RoomStatus = 'lobby' | 'playing' | 'finished';
 
+export interface RoomChatMessage {
+  id: string;
+  playerId: string;
+  playerName: string;
+  text: string;
+  timestamp: number;
+}
+
 export interface RoomState {
   code: string;
   hostId: string;
@@ -68,6 +76,7 @@ export interface RoomState {
   questionIds: string[];
   players: Record<string, RoomPlayer>;
   round: RoomRoundState | null;
+  chat?: Record<string, RoomChatMessage>;
   matchHistory?: Record<string, {
     questionId: string;
     winnerPlayerId: string | null;

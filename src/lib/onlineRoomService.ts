@@ -2,6 +2,7 @@ import {
   ref,
   set,
   get,
+  push,
   update,
   remove,
   onValue,
@@ -191,6 +192,7 @@ export function subscribeToRoom(
               attempts: val.round.attempts ?? {},
             }
           : null,
+        chat: val.chat ?? {},
         matchHistory: val.matchHistory ?? {},
       };
       onRoomUpdate(normalized);
@@ -215,6 +217,26 @@ export async function setRoomVisibility(
 ): Promise<void> {
   const db = requireDb();
   await set(ref(db, `rooms/${code}/isPublic`), isPublic);
+}
+
+export async function sendChatMessage(
+  code: string,
+  playerId: string,
+  playerName: string,
+  rawText: string
+): Promise<void> {
+  const text = rawText.trim().slice(0, 140);
+  if (!text) return;
+  const db = requireDb();
+  const chatListRef = ref(db, `rooms/${code}/chat`);
+  const newMsgRef = push(chatListRef);
+  await set(newMsgRef, {
+    id: newMsgRef.key ?? `msg_${Date.now()}`,
+    playerId,
+    playerName: playerName.trim() || 'プレイヤー',
+    text,
+    timestamp: Date.now(),
+  });
 }
 
 export interface PublicRoomSummary {

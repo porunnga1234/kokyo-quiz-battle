@@ -13,6 +13,7 @@ import {
 import { getQuestionById } from '../../lib/quizUtils';
 import { audioEngine } from '../../lib/audio';
 import type { BattleWrongItem, RoomState } from '../../types/room';
+import { RoomChat } from './RoomChat';
 
 interface BattleResultProps {
   room: RoomState;
@@ -22,6 +23,7 @@ interface BattleResultProps {
   onRemoveFromReviewList: (questionId: string) => void;
   onStartSoloReview: () => void;
   onBackToLobby: () => Promise<void>;
+  onSendChat: (text: string) => Promise<void>;
   onLeave: () => Promise<void>;
 }
 
@@ -33,6 +35,7 @@ export function BattleResult({
   onRemoveFromReviewList,
   onStartSoloReview,
   onBackToLobby,
+  onSendChat,
   onLeave,
 }: BattleResultProps) {
   const [filter, setFilter] = useState<'wrong' | 'all_missed'>('wrong');
@@ -377,6 +380,14 @@ export function BattleResult({
           </>
         )}
       </section>
+
+      {/* Post-Match Chat */}
+      <RoomChat
+        chatMap={room.chat}
+        playerId={playerId}
+        onSendChat={onSendChat}
+        variant="card"
+      />
     </div>
   );
 }

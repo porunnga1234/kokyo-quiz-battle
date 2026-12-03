@@ -84,6 +84,7 @@ export default function App() {
               isDemoMode={online.isDemoMode}
               onUpdateSettings={online.updateSettings}
               onUpdateVisibility={online.updateVisibility}
+              onSendChat={online.sendChat}
               onStartMatch={online.startMatch}
               onLeave={online.leave}
             />
@@ -95,6 +96,7 @@ export default function App() {
               onSubmitAnswer={online.submitAnswer}
               onCloseUnanswered={online.closeUnanswered}
               onNextRound={online.nextRound}
+              onSendChat={online.sendChat}
               onLeave={online.leave}
             />
           ) : (
@@ -106,6 +108,7 @@ export default function App() {
               onRemoveFromReviewList={removeFromReviewList}
               onStartSoloReview={() => void handleGoToSoloReview()}
               onBackToLobby={online.backToLobby}
+              onSendChat={online.sendChat}
               onLeave={online.leave}
             />
           )

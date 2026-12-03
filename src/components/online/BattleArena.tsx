@@ -18,6 +18,7 @@ import { getAnswerTimeLimitMs, getQuestionById } from '../../lib/quizUtils';
 import { audioEngine } from '../../lib/audio';
 import { READING_GRACE_MS } from '../../lib/onlineRoomService';
 import { AnswerInputArea } from '../AnswerInputArea';
+import { RoomChat } from './RoomChat';
 import {
   ANSWER_FORMAT_LABELS,
   OTETSUKI_LABELS,
@@ -36,6 +37,7 @@ interface BattleArenaProps {
   ) => Promise<{ isCorrect: boolean }>;
   onCloseUnanswered: (roundIndex: number) => Promise<void>;
   onNextRound: (currentRoundIndex: number) => Promise<void>;
+  onSendChat: (text: string) => Promise<void>;
   onLeave: () => Promise<void>;
 }
 
@@ -46,6 +48,7 @@ export function BattleArena({
   onSubmitAnswer,
   onCloseUnanswered,
   onNextRound,
+  onSendChat,
   onLeave,
 }: BattleArenaProps) {
   const round = room.round;
@@ -625,6 +628,14 @@ export function BattleArena({
           </div>
         </div>
       )}
+
+      {/* Non-intrusive Floating Chat Drawer */}
+      <RoomChat
+        chatMap={room.chat}
+        playerId={playerId}
+        onSendChat={onSendChat}
+        variant="floating"
+      />
     </div>
   );
 }

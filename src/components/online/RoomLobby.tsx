@@ -29,12 +29,15 @@ import {
   type WinRuleType,
 } from '../../types/room';
 
+import { RoomChat } from './RoomChat';
+
 interface RoomLobbyProps {
   room: RoomState;
   playerId: string;
   isDemoMode: boolean;
   onUpdateSettings: (settings: RoomSettings) => Promise<void>;
   onUpdateVisibility: (isPublic: boolean) => Promise<void>;
+  onSendChat: (text: string) => Promise<void>;
   onStartMatch: (settings: RoomSettings) => Promise<void>;
   onLeave: () => Promise<void>;
 }
@@ -48,6 +51,7 @@ export function RoomLobby({
   isDemoMode,
   onUpdateSettings,
   onUpdateVisibility,
+  onSendChat,
   onStartMatch,
   onLeave,
 }: RoomLobbyProps) {
@@ -507,6 +511,14 @@ export function RoomLobby({
           </div>
         </section>
       </div>
+
+      {/* Room Chat */}
+      <RoomChat
+        chatMap={room.chat}
+        playerId={playerId}
+        onSendChat={onSendChat}
+        variant="card"
+      />
     </div>
   );
 }
