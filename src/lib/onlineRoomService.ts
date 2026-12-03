@@ -175,6 +175,13 @@ export function subscribeToRoom(
         return;
       }
       const val = snapshot.val() as RoomState;
+      const cleanPlayers: Record<string, RoomPlayer> = {};
+      for (const [pid, p] of Object.entries(val.players ?? {})) {
+        if (p && p.id && p.name) {
+          cleanPlayers[pid] = p;
+        }
+      }
+
       // Ensure optional maps/arrays are normalized
       const normalized: RoomState = {
         ...val,
@@ -184,7 +191,7 @@ export function subscribeToRoom(
           units: Array.isArray(val.settings?.units) ? val.settings.units : [],
         },
         questionIds: Array.isArray(val.questionIds) ? val.questionIds : [],
-        players: val.players ?? {},
+        players: cleanPlayers,
         round: val.round
           ? {
               ...val.round,
@@ -270,14 +277,29 @@ export function subscribeToPublicRooms(
       const maxAgeMs = 6 * 60 * 60 * 1000; // 6 hours
 
       const list: PublicRoomSummary[] = [];
-      for (const room of Object.values(raw)) {
-        if (!room || !room.code) continue;
-        if (room.isPublic === false) continue;
-        if (room.status !== 'lobby') continue;
-        if (now - (room.createdAt ?? 0) > maxAgeMs) continue;
+      for (const [key, room] of Object.entries(raw)) {
+        if (!room || !room.code) {
+          void remove(ref(db, `rooms/${key}`));
+          continue;
+        }
 
         const players = Object.values(room.players ?? {});
-        const activePlayers = players.filter((p) => p.connected !== false);
+        const activePlayers = players.filter(
+          (p) => p && p.id && p.name && p.connected !== false
+        );
+        const ageMs = now - (room.createdAt ?? 0);
+
+        if (activePlayers.length === 0 && ageMs > 30_000) {
+          void remove(ref(db, `rooms/${key}`));
+          continue;
+        }
+        if (ageMs > maxAgeMs) {
+          void remove(ref(db, `rooms/${key}`));
+          continue;
+        }
+
+        if (room.isPublic === false) continue;
+        if (room.status !== 'lobby') continue;
         if (activePlayers.length === 0) continue;
 
         const hostPlayer = room.players?.[room.hostId];
@@ -741,6 +763,14 @@ export async function leaveRoom(code: string, playerId: string): Promise<void> {
   const db = getFirebaseDb();
   if (!db) return;
 
+  try {
+    await onDisconnect(
+      ref(db, `rooms/${code}/players/${playerId}/connected`)
+    ).cancel();
+  } catch {
+    // Ignore cancel errors
+  }
+
   const roomSnap = await get(ref(db, `rooms/${code}`));
   if (!roomSnap.exists()) return;
   const room = roomSnap.val() as RoomState;
@@ -748,7 +778,7 @@ export async function leaveRoom(code: string, playerId: string): Promise<void> {
   await remove(ref(db, `rooms/${code}/players/${playerId}`));
 
   const remaining = Object.values(room.players ?? {}).filter(
-    (p) => p.id !== playerId && p.connected !== false
+    (p) => p && p.id && p.name && p.id !== playerId && p.connected !== false
   );
 
   if (remaining.length === 0) {
