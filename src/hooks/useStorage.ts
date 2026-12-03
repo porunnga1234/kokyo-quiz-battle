@@ -1,0 +1,89 @@
+import { useState, useCallback, useEffect } from 'react';
+import {
+  loadStorageState,
+  saveStorageState,
+  exportTransferCode,
+  importTransferCode,
+} from '../lib/storage';
+import { audioEngine } from '../lib/audio';
+import type { UserStorageState } from '../types/storage';
+
+export function useStorage() {
+  const [state, setState] = useState<UserStorageState>(() => loadStorageState());
+
+  useEffect(() => {
+    audioEngine.setEnabled(state.soundEnabled);
+    saveStorageState(state);
+  }, [state]);
+
+  const setNickname = useCallback((nickname: string) => {
+    setState((prev) => ({ ...prev, nickname }));
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
+  }, []);
+
+  const addToReviewList = useCallback((questionIds: string[]) => {
+    setState((prev) => {
+      const nextSet = new Set(prev.reviewList);
+      for (const id of questionIds) {
+        if (id) nextSet.add(id);
+      }
+      return { ...prev, reviewList: Array.from(nextSet) };
+    });
+  }, []);
+
+  const removeFromReviewList = useCallback((questionId: string) => {
+    setState((prev) => ({
+      ...prev,
+      reviewList: prev.reviewList.filter((id) => id !== questionId),
+    }));
+  }, []);
+
+  const clearReviewList = useCallback(() => {
+    setState((prev) => ({ ...prev, reviewList: [] }));
+  }, []);
+
+  const recordAnswerResult = useCallback(
+    (questionId: string, isCorrect: boolean) => {
+      setState((prev) => {
+        const current = prev.mastery[questionId] ?? {
+          correct: 0,
+          wrong: 0,
+          lastAnsweredAt: 0,
+        };
+        return {
+          ...prev,
+          mastery: {
+            ...prev.mastery,
+            [questionId]: {
+              correct: current.correct + (isCorrect ? 1 : 0),
+              wrong: current.wrong + (isCorrect ? 0 : 1),
+              lastAnsweredAt: Date.now(),
+            },
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const getExportCode = useCallback(() => exportTransferCode(state), [state]);
+
+  const applyImportCode = useCallback((code: string) => {
+    setState((prev) => importTransferCode(code, prev));
+  }, []);
+
+  return {
+    storage: state,
+    setNickname,
+    toggleSound,
+    addToReviewList,
+    removeFromReviewList,
+    clearReviewList,
+    recordAnswerResult,
+    getExportCode,
+    applyImportCode,
+  };
+}
