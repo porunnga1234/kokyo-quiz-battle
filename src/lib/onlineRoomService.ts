@@ -53,7 +53,8 @@ function requireDb() {
 
 export async function createRoom(
   hostId: string,
-  hostName: string
+  hostName: string,
+  isPublic = true
 ): Promise<string> {
   const db = requireDb();
   const cleanName = hostName.trim() || 'ホスト';
@@ -81,6 +82,7 @@ export async function createRoom(
   const initialRoom: RoomState = {
     code,
     hostId,
+    isPublic,
     status: 'lobby',
     createdAt: Date.now(),
     settings: { ...DEFAULT_ROOM_SETTINGS },
@@ -205,6 +207,82 @@ export async function updateRoomSettings(
 ): Promise<void> {
   const db = requireDb();
   await set(ref(db, `rooms/${code}/settings`), settings);
+}
+
+export async function setRoomVisibility(
+  code: string,
+  isPublic: boolean
+): Promise<void> {
+  const db = requireDb();
+  await set(ref(db, `rooms/${code}/isPublic`), isPublic);
+}
+
+export interface PublicRoomSummary {
+  code: string;
+  hostName: string;
+  playerCount: number;
+  createdAt: number;
+  settings: RoomSettings;
+}
+
+export function subscribeToPublicRooms(
+  onUpdate: (rooms: PublicRoomSummary[], permissionDenied: boolean) => void
+): Unsubscribe {
+  const db = getFirebaseDb();
+  if (!db) {
+    onUpdate([], false);
+    return () => {};
+  }
+
+  const roomsRef = ref(db, 'rooms');
+  return onValue(
+    roomsRef,
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        onUpdate([], false);
+        return;
+      }
+
+      const raw = snapshot.val() as Record<string, RoomState>;
+      const now = Date.now();
+      const maxAgeMs = 6 * 60 * 60 * 1000; // 6 hours
+
+      const list: PublicRoomSummary[] = [];
+      for (const room of Object.values(raw)) {
+        if (!room || !room.code) continue;
+        if (room.isPublic === false) continue;
+        if (room.status !== 'lobby') continue;
+        if (now - (room.createdAt ?? 0) > maxAgeMs) continue;
+
+        const players = Object.values(room.players ?? {});
+        const activePlayers = players.filter((p) => p.connected !== false);
+        if (activePlayers.length === 0) continue;
+
+        const hostPlayer = room.players?.[room.hostId];
+        list.push({
+          code: room.code,
+          hostName: hostPlayer?.name ?? activePlayers[0]?.name ?? 'ホスト',
+          playerCount: activePlayers.length,
+          createdAt: room.createdAt ?? 0,
+          settings: {
+            ...DEFAULT_ROOM_SETTINGS,
+            ...(room.settings ?? {}),
+            units: Array.isArray(room.settings?.units) ? room.settings.units : [],
+          },
+        });
+      }
+
+      list.sort((a, b) => b.createdAt - a.createdAt);
+      onUpdate(list, false);
+    },
+    (err) => {
+      const msg = err?.message ?? '';
+      const denied =
+        msg.toLowerCase().includes('permission') ||
+        msg.toLowerCase().includes('denied');
+      onUpdate([], denied);
+    }
+  );
 }
 
 export async function startGame(

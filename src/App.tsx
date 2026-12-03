@@ -70,6 +70,8 @@ export default function App() {
               loading={online.loading}
               error={online.error}
               onClearError={online.clearError}
+              publicRooms={online.publicRooms}
+              publicRoomsDenied={online.publicRoomsDenied}
               onCreateRoom={online.createOnlineRoom}
               onJoinRoom={online.joinOnlineRoom}
               onStartDemoBattle={online.startDemoRoom}
@@ -81,6 +83,7 @@ export default function App() {
               playerId={storage.playerId}
               isDemoMode={online.isDemoMode}
               onUpdateSettings={online.updateSettings}
+              onUpdateVisibility={online.updateVisibility}
               onStartMatch={online.startMatch}
               onLeave={online.leave}
             />

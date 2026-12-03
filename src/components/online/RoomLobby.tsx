@@ -13,6 +13,8 @@ import {
   RefreshCw,
   Trophy,
   Bot,
+  Globe,
+  Lock,
 } from 'lucide-react';
 import { getAllUnits, getQuestionsByUnits } from '../../lib/quizUtils';
 import {
@@ -32,6 +34,7 @@ interface RoomLobbyProps {
   playerId: string;
   isDemoMode: boolean;
   onUpdateSettings: (settings: RoomSettings) => Promise<void>;
+  onUpdateVisibility: (isPublic: boolean) => Promise<void>;
   onStartMatch: (settings: RoomSettings) => Promise<void>;
   onLeave: () => Promise<void>;
 }
@@ -44,6 +47,7 @@ export function RoomLobby({
   playerId,
   isDemoMode,
   onUpdateSettings,
+  onUpdateVisibility,
   onStartMatch,
   onLeave,
 }: RoomLobbyProps) {
@@ -110,10 +114,35 @@ export function RoomLobby({
       {/* Top Room Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               {isDemoMode ? 'オフライン模擬対戦ロビー' : 'オンライン対戦ロビー'}
             </span>
+            {!isDemoMode && (
+              <button
+                type="button"
+                disabled={!isHost}
+                onClick={() => void onUpdateVisibility(room.isPublic === false)}
+                title={isHost ? 'クリックして公開／非公開を切り替え' : undefined}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 transition ${
+                  room.isPublic !== false
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30'
+                    : 'bg-slate-100 text-slate-700 ring-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'
+                } disabled:cursor-default disabled:opacity-90`}
+              >
+                {room.isPublic !== false ? (
+                  <>
+                    <Globe className="h-3 w-3" />
+                    <span>公開ルーム{isHost ? '（切替可）' : ''}</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-3 w-3" />
+                    <span>非公開{isHost ? '（切替可）' : ''}</span>
+                  </>
+                )}
+              </button>
+            )}
             {isDemoMode && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
                 <Bot className="h-3 w-3" />

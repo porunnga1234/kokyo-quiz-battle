@@ -61,6 +61,7 @@ export type RoomStatus = 'lobby' | 'playing' | 'finished';
 export interface RoomState {
   code: string;
   hostId: string;
+  isPublic?: boolean;
   status: RoomStatus;
   createdAt: number;
   settings: RoomSettings;

@@ -4,6 +4,9 @@ import {
   joinRoom as rtdbJoinRoom,
   subscribeToRoom,
   updateRoomSettings as rtdbUpdateRoomSettings,
+  setRoomVisibility as rtdbSetRoomVisibility,
+  subscribeToPublicRooms,
+  type PublicRoomSummary,
   startGame as rtdbStartGame,
   attemptBuzz as rtdbAttemptBuzz,
   submitBuzzAnswer as rtdbSubmitBuzzAnswer,
@@ -28,8 +31,22 @@ export function useOnlineRoom(playerId: string) {
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [room, setRoom] = useState<RoomState | null>(null);
+  const [publicRooms, setPublicRooms] = useState<PublicRoomSummary[]>([]);
+  const [publicRoomsDenied, setPublicRoomsDenied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Subscribe to public rooms when in the Online Hub
+  useEffect(() => {
+    if (roomCode) return;
+    const unsubscribe = subscribeToPublicRooms((rooms, denied) => {
+      setPublicRooms(rooms);
+      setPublicRoomsDenied(denied);
+    });
+    return () => {
+      unsubscribe();
+    };
+  }, [roomCode]);
 
   // Subscribe to Firebase Realtime Database when in online mode
   useEffect(() => {
@@ -116,11 +133,11 @@ export function useOnlineRoom(playerId: string) {
   }, [isDemoMode, room?.status, room?.round?.index, room?.round?.phase, room?.round?.buzzedBy]);
 
   const createOnlineRoom = useCallback(
-    async (nickname: string) => {
+    async (nickname: string, isPublic = true) => {
       setError(null);
       setLoading(true);
       try {
-        const code = await rtdbCreateRoom(playerId, nickname);
+        const code = await rtdbCreateRoom(playerId, nickname, isPublic);
         setIsDemoMode(false);
         setRoomCode(code);
       } catch (err) {
@@ -166,6 +183,18 @@ export function useOnlineRoom(playerId: string) {
         return;
       }
       await rtdbUpdateRoomSettings(roomCode, settings);
+    },
+    [roomCode, isDemoMode]
+  );
+
+  const updateVisibility = useCallback(
+    async (isPublic: boolean) => {
+      if (!roomCode) return;
+      if (isDemoMode) {
+        setRoom((prev) => (prev ? { ...prev, isPublic } : prev));
+        return;
+      }
+      await rtdbSetRoomVisibility(roomCode, isPublic);
     },
     [roomCode, isDemoMode]
   );
@@ -300,6 +329,8 @@ export function useOnlineRoom(playerId: string) {
   return {
     room,
     roomCode,
+    publicRooms,
+    publicRoomsDenied,
     isDemoMode,
     loading,
     error,
@@ -308,6 +339,7 @@ export function useOnlineRoom(playerId: string) {
     joinOnlineRoom,
     startDemoRoom,
     updateSettings,
+    updateVisibility,
     startMatch,
     buzz,
     submitAnswer,
