@@ -14,6 +14,7 @@ export function getDefaultStorageState(): UserStorageState {
     playerId: generatePlayerId(),
     nickname: '',
     soundEnabled: true,
+    theme: 'light',
     reviewList: [],
     mastery: {},
   };
@@ -36,6 +37,7 @@ export function loadStorageState(): UserStorageState {
       nickname: typeof parsed.nickname === 'string' ? parsed.nickname : '',
       soundEnabled:
         typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+      theme: parsed.theme === 'dark' ? 'dark' : 'light',
       reviewList: Array.isArray(parsed.reviewList)
         ? Array.from(
             new Set(parsed.reviewList.filter((x): x is string => typeof x === 'string'))

@@ -108,31 +108,31 @@ export function RoomLobby({
   return (
     <div className="animate-fade-slide-up mx-auto max-w-5xl space-y-5">
       {/* Top Room Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-900 p-5 ring-1 ring-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+            <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               {isDemoMode ? 'オフライン模擬対戦ロビー' : 'オンライン対戦ロビー'}
             </span>
             {isDemoMode && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-500/30">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
                 <Bot className="h-3 w-3" />
                 CPU対戦デモ
               </span>
             )}
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-2xl font-extrabold tracking-[0.18em] text-cyan-300 sm:text-3xl">
+            <span className="font-mono text-2xl font-extrabold tracking-[0.18em] text-sky-600 sm:text-3xl dark:text-cyan-300">
               {room.code}
             </span>
             <button
               type="button"
               onClick={handleCopyCode}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 ring-1 ring-slate-700 transition hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>コピー済み</span>
                 </>
               ) : (
@@ -148,7 +148,7 @@ export function RoomLobby({
         <button
           type="button"
           onClick={() => void onLeave()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 transition hover:bg-rose-500/15 hover:text-rose-300 hover:ring-rose-500/30"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-rose-50 hover:text-rose-700 hover:ring-rose-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-rose-500/15 dark:hover:text-rose-300 dark:hover:ring-rose-500/30"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>ルームを退出</span>
@@ -157,10 +157,10 @@ export function RoomLobby({
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left: Players Panel */}
-        <section className="space-y-4 rounded-2xl bg-slate-900 p-5 ring-1 ring-slate-800 lg:col-span-4">
+        <section className="space-y-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 lg:col-span-4 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
-              <Users className="h-4 w-4 text-cyan-400" />
+            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+              <Users className="h-4 w-4 text-sky-600 dark:text-cyan-400" />
               <span>参加メンバー ({players.length}人)</span>
             </h2>
           </div>
@@ -174,27 +174,27 @@ export function RoomLobby({
                   key={p.id}
                   className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 ring-1 ${
                     isMe
-                      ? 'bg-cyan-500/10 ring-cyan-500/30'
-                      : 'bg-slate-950/70 ring-slate-800'
+                      ? 'bg-sky-50/70 ring-sky-200 dark:bg-cyan-500/10 dark:ring-cyan-500/30'
+                      : 'bg-slate-50 ring-slate-200/70 dark:bg-slate-950/70 dark:ring-slate-800'
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       className={`h-2 w-2 shrink-0 rounded-full ${
-                        p.connected !== false ? 'bg-emerald-400' : 'bg-slate-600'
+                        p.connected !== false ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-slate-300 dark:bg-slate-600'
                       }`}
                     />
-                    <span className="truncate text-sm font-semibold text-slate-100">
+                    <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {p.name}
                     </span>
                     {isMe && (
-                      <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">
+                      <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-cyan-500/20 dark:text-cyan-300">
                         自分
                       </span>
                     )}
                   </div>
                   {isRoomHost && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                       <Crown className="h-3 w-3" />
                       ホスト
                     </span>
@@ -205,13 +205,13 @@ export function RoomLobby({
           </ul>
 
           {/* Start Match CTA */}
-          <div className="border-t border-slate-800 pt-4">
+          <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
             {isHost ? (
               <button
                 type="button"
                 disabled={matchingCount === 0 || starting}
                 onClick={() => void handleStart()}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:bg-cyan-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-sky-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:bg-cyan-500 dark:text-slate-950 dark:shadow-lg dark:shadow-cyan-500/10 dark:hover:bg-cyan-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
               >
                 <Play className="h-4 w-4 fill-current" />
                 <span>
@@ -221,7 +221,7 @@ export function RoomLobby({
                 </span>
               </button>
             ) : (
-              <div className="rounded-xl bg-slate-950 p-3.5 text-center text-xs font-medium text-slate-400 ring-1 ring-slate-800">
+              <div className="rounded-xl bg-slate-50 p-3.5 text-center text-xs font-medium text-slate-500 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800">
                 ホストがルールを設定し、対戦を開始するのを待っています...
               </div>
             )}
@@ -229,20 +229,20 @@ export function RoomLobby({
         </section>
 
         {/* Right: Host Room Settings Panel (All 6 Settings) */}
-        <section className="space-y-5 rounded-2xl bg-slate-900 p-5 ring-1 ring-slate-800 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
-              <SlidersHorizontal className="h-4 w-4 text-cyan-400" />
+        <section className="space-y-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 lg:col-span-8 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
+              <SlidersHorizontal className="h-4 w-4 text-sky-600 dark:text-cyan-400" />
               <span>部屋設定（6項目）</span>
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               {isHost ? 'ホストはリアルタイムで変更できます' : 'ホストの設定が自動同期されます'}
             </span>
           </div>
 
           {/* 1. 解答形式 */}
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
               1. 解答形式
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -256,8 +256,8 @@ export function RoomLobby({
                     onClick={() => patchSettings({ answerFormat: fmt })}
                     className={`rounded-xl px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
                       active
-                        ? 'bg-cyan-500/20 text-cyan-200 ring-2 ring-cyan-400'
-                        : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800 hover:text-slate-200'
+                        ? 'bg-sky-50 text-sky-700 ring-2 ring-sky-500 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-cyan-400'
+                        : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                     } disabled:cursor-default`}
                   >
                     {ANSWER_FORMAT_LABELS[fmt]}
@@ -269,8 +269,8 @@ export function RoomLobby({
 
           {/* 2. 勝敗ルール */}
           <div className="space-y-2">
-            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-              <Trophy className="h-3.5 w-3.5 text-amber-400" />
+            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+              <Trophy className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
               <span>2. 勝敗ルール</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -280,8 +280,8 @@ export function RoomLobby({
                 onClick={() => handleWinRuleTypeChange('points')}
                 className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
                   settings.winRuleType === 'points'
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-2 ring-cyan-400'
-                    : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800'
+                    ? 'bg-sky-50 text-sky-700 ring-2 ring-sky-500 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-cyan-400'
+                    : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800'
                 } disabled:cursor-default`}
               >
                 先取ポイント制
@@ -292,8 +292,8 @@ export function RoomLobby({
                 onClick={() => handleWinRuleTypeChange('questions')}
                 className={`rounded-xl px-3 py-2 text-xs font-bold transition ${
                   settings.winRuleType === 'questions'
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-2 ring-cyan-400'
-                    : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800'
+                    ? 'bg-sky-50 text-sky-700 ring-2 ring-sky-500 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-cyan-400'
+                    : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800'
                 } disabled:cursor-default`}
               >
                 問題数固定制
@@ -313,8 +313,8 @@ export function RoomLobby({
                     onClick={() => patchSettings({ winTarget: val })}
                     className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-bold transition ${
                       active
-                        ? 'bg-slate-100 text-slate-950'
-                        : 'bg-slate-950 text-slate-300 ring-1 ring-slate-800 hover:bg-slate-800'
+                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
+                        : 'bg-slate-50 text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800'
                     } disabled:cursor-default`}
                   >
                     {settings.winRuleType === 'points' ? `${val}pt 先取` : `全 ${val}問`}
@@ -326,8 +326,8 @@ export function RoomLobby({
 
           {/* 3. 文字送り速度 */}
           <div className="space-y-2">
-            <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-              <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+              <Gauge className="h-3.5 w-3.5 text-sky-600 dark:text-cyan-400" />
               <span>3. 文字送り速度</span>
             </label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -341,8 +341,8 @@ export function RoomLobby({
                     onClick={() => patchSettings({ textSpeed: spd })}
                     className={`rounded-xl px-2.5 py-2 text-xs font-bold transition ${
                       active
-                        ? 'bg-cyan-500/20 text-cyan-200 ring-2 ring-cyan-400'
-                        : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800'
+                        ? 'bg-sky-50 text-sky-700 ring-2 ring-sky-500 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-cyan-400'
+                        : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800'
                     } disabled:cursor-default`}
                   >
                     {TEXT_SPEED_LABELS[spd]}
@@ -355,8 +355,8 @@ export function RoomLobby({
           {/* 4. お手つき & 5. エンドレスチャンス */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                <AlertOctagon className="h-3.5 w-3.5 text-rose-400" />
+              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <AlertOctagon className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
                 <span>4. お手つきペナルティ</span>
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -372,8 +372,8 @@ export function RoomLobby({
                       onClick={() => patchSettings({ otetsukiPenalty: pen })}
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                         active
-                          ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-400'
-                          : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800'
+                          ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-400 dark:bg-rose-500/20 dark:text-rose-200 dark:ring-rose-400'
+                          : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800'
                       } disabled:cursor-default`}
                     >
                       {OTETSUKI_LABELS[pen]}
@@ -384,8 +384,8 @@ export function RoomLobby({
             </div>
 
             <div className="space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                <RefreshCw className="h-3.5 w-3.5 text-emerald-400" />
+              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <RefreshCw className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>5. エンドレスチャンス</span>
               </label>
               <button
@@ -396,8 +396,8 @@ export function RoomLobby({
                 }
                 className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left transition ${
                   settings.endlessChance
-                    ? 'bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-500/40'
-                    : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800'
+                    ? 'bg-emerald-50 text-emerald-900 ring-1 ring-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-200 dark:ring-emerald-500/40'
+                    : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800'
                 } disabled:cursor-default`}
               >
                 <div>
@@ -410,7 +410,7 @@ export function RoomLobby({
                 </div>
                 <span
                   className={`flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition ${
-                    settings.endlessChance ? 'bg-emerald-500' : 'bg-slate-700'
+                    settings.endlessChance ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'
                   }`}
                 >
                   <span
@@ -426,15 +426,15 @@ export function RoomLobby({
           {/* 6. 出題単元 */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                <BookMarked className="h-3.5 w-3.5 text-indigo-400" />
+              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
+                <BookMarked className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>6. 出題単元（対象: {matchingCount}問）</span>
               </label>
               {isHost && settings.units.length > 0 && (
                 <button
                   type="button"
                   onClick={() => patchSettings({ units: [] })}
-                  className="text-xs font-semibold text-cyan-400 hover:text-cyan-300"
+                  className="text-xs font-semibold text-sky-600 hover:text-sky-700 dark:text-cyan-400 dark:hover:text-cyan-300"
                 >
                   全単元に戻す
                 </button>
@@ -447,8 +447,8 @@ export function RoomLobby({
                 onClick={() => patchSettings({ units: [] })}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                   settings.units.length === 0
-                    ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-400'
-                    : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800'
+                    ? 'bg-sky-50 text-sky-700 ring-1 ring-sky-400 dark:bg-cyan-500/20 dark:text-cyan-200 dark:ring-cyan-400'
+                    : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800'
                 } disabled:cursor-default`}
               >
                 全単元
@@ -463,8 +463,8 @@ export function RoomLobby({
                     onClick={() => toggleUnit(u.name)}
                     className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                       selected
-                        ? 'bg-indigo-500/25 text-indigo-200 ring-1 ring-indigo-400'
-                        : 'bg-slate-950 text-slate-400 ring-1 ring-slate-800 hover:bg-slate-800 hover:text-slate-200'
+                        ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-400 dark:bg-indigo-500/25 dark:text-indigo-200 dark:ring-indigo-400'
+                        : 'bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-950 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200'
                     } disabled:cursor-default`}
                   >
                     {u.name}

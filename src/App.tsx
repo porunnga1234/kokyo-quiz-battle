@@ -18,6 +18,7 @@ export default function App() {
     storage,
     setNickname,
     toggleSound,
+    toggleTheme,
     addToReviewList,
     removeFromReviewList,
     clearReviewList,
@@ -44,7 +45,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-950 text-slate-100">
+    <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -54,6 +55,8 @@ export default function App() {
         reviewCount={storage.reviewList.length}
         soundEnabled={storage.soundEnabled}
         onToggleSound={toggleSound}
+        theme={storage.theme}
+        onToggleTheme={toggleTheme}
         onOpenSettings={() => setSettingsOpen(true)}
         inActiveMatch={inActiveMatch}
       />

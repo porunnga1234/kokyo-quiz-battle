@@ -13,6 +13,7 @@ export function useStorage() {
 
   useEffect(() => {
     audioEngine.setEnabled(state.soundEnabled);
+    document.documentElement.classList.toggle('dark', state.theme === 'dark');
     saveStorageState(state);
   }, [state]);
 
@@ -22,6 +23,13 @@ export function useStorage() {
 
   const toggleSound = useCallback(() => {
     setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      theme: prev.theme === 'light' ? 'dark' : 'light',
+    }));
   }, []);
 
   const addToReviewList = useCallback((questionIds: string[]) => {
@@ -79,6 +87,7 @@ export function useStorage() {
     storage: state,
     setNickname,
     toggleSound,
+    toggleTheme,
     addToReviewList,
     removeFromReviewList,
     clearReviewList,

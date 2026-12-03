@@ -19,3 +19,14 @@ dist/
 /upload/
 /questions.json
 /SPEC.md
+
+# Home directory artifacts
+/.gemini/
+/.npm/
+/.android/
+/.gradle/
+/.bash_logout
+/.bashrc
+/.profile
+/.gitconfig
+/porunnga1234/

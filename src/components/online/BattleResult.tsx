@@ -54,7 +54,6 @@ export function BattleResult({
     });
   }, [room.players]);
 
-  // Extract questions the current player answered wrong or missed during this match
   const missedItems = useMemo<BattleWrongItem[]>(() => {
     const history = room.matchHistory ?? {};
     const entries = Object.entries(history).sort(
@@ -85,7 +84,6 @@ export function BattleResult({
     [missedItems]
   );
 
-  // Default to showing all missed if player had 0 explicit wrong answers
   const effectiveFilter =
     filter === 'wrong' && wrongOnlyItems.length === 0 && missedItems.length > 0
       ? 'all_missed'
@@ -114,17 +112,17 @@ export function BattleResult({
   return (
     <div className="animate-fade-slide-up mx-auto max-w-4xl space-y-6">
       {/* Winner Banner */}
-      <section className="rounded-2xl bg-slate-900 p-6 text-center ring-1 ring-slate-800 sm:p-8">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30">
+      <section className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200/80 sm:p-8 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-500 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-400 dark:ring-amber-500/30">
           <Trophy className="h-6 w-6" />
         </div>
-        <div className="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+        <div className="text-xs font-bold tracking-wider text-amber-600 uppercase dark:text-amber-400">
           Match Finished
         </div>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-100 sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-slate-100">
           {winner ? `${winner.name} の勝利！` : '対戦終了'}
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           出題数: {Object.keys(room.matchHistory ?? {}).length}問
         </p>
 
@@ -137,10 +135,10 @@ export function BattleResult({
                 key={p.id}
                 className={`flex items-center justify-between rounded-xl px-4 py-3 ring-1 ${
                   idx === 0
-                    ? 'bg-amber-500/10 ring-amber-500/30'
+                    ? 'bg-amber-50/70 ring-amber-200 dark:bg-amber-500/10 dark:ring-amber-500/30'
                     : isMe
-                      ? 'bg-cyan-500/10 ring-cyan-500/30'
-                      : 'bg-slate-950/80 ring-slate-800'
+                      ? 'bg-sky-50/70 ring-sky-200 dark:bg-cyan-500/10 dark:ring-cyan-500/30'
+                      : 'bg-slate-50 ring-slate-200/80 dark:bg-slate-950/80 dark:ring-slate-800'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -148,31 +146,31 @@ export function BattleResult({
                     className={`flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
                       idx === 0
                         ? 'bg-amber-400 text-slate-950'
-                        : 'bg-slate-800 text-slate-300'
+                        : 'bg-white text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-0'
                     }`}
                   >
                     {idx + 1}
                   </span>
                   <div>
-                    <div className="flex items-center gap-2 text-sm font-bold text-slate-100">
+                    <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
                       <span>{p.name}</span>
                       {isMe && (
-                        <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">
+                        <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-cyan-500/20 dark:text-cyan-300">
                           自分
                         </span>
                       )}
                       {p.disqualified && (
-                        <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
+                        <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
                           失格
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       正解 {p.correctCount} / 誤答 {p.wrongCount}
                     </div>
                   </div>
                 </div>
-                <div className="font-mono text-xl font-extrabold text-cyan-300">
+                <div className="font-mono text-xl font-extrabold text-sky-600 dark:text-cyan-300">
                   {p.score}
                   <span className="ml-0.5 text-xs font-semibold text-slate-400">
                     pt
@@ -189,7 +187,7 @@ export function BattleResult({
             <button
               type="button"
               onClick={() => void onBackToLobby()}
-              className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
             >
               <RotateCcw className="h-4 w-4" />
               <span>ロビーに戻って再戦</span>
@@ -198,7 +196,7 @@ export function BattleResult({
           <button
             type="button"
             onClick={() => void onLeave()}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-800 px-5 py-2.5 text-sm font-semibold text-slate-200 ring-1 ring-slate-700 transition hover:bg-slate-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700"
           >
             <LogOut className="h-4 w-4" />
             <span>ルームを退出</span>
@@ -207,26 +205,26 @@ export function BattleResult({
       </section>
 
       {/* Wrong / Missed Questions -> Solo Review List Registration */}
-      <section className="space-y-4 rounded-2xl bg-slate-900 p-5 ring-1 ring-slate-800 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <section className="space-y-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 sm:p-6 dark:bg-slate-900 dark:shadow-none dark:ring-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
           <div className="space-y-0.5">
-            <h2 className="flex items-center gap-2 text-base font-bold text-slate-100">
-              <BookmarkPlus className="h-5 w-5 text-cyan-400" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
+              <BookmarkPlus className="h-5 w-5 text-sky-600 dark:text-cyan-400" />
               <span>間違えた問題 → ソロ復習リスト登録</span>
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               対戦で取りこぼした問題をソロ復習リストに登録し、そのまま高速周回で定着させられます。
             </p>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg bg-slate-950 p-1 ring-1 ring-slate-800">
+          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-800">
             <button
               type="button"
               onClick={() => setFilter('wrong')}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
                 effectiveFilter === 'wrong'
-                  ? 'bg-rose-500/20 text-rose-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-rose-700 shadow-xs dark:bg-rose-500/20 dark:text-rose-200'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               誤答のみ ({wrongOnlyItems.length})
@@ -236,8 +234,8 @@ export function BattleResult({
               onClick={() => setFilter('all_missed')}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
                 effectiveFilter === 'all_missed'
-                  ? 'bg-cyan-500/20 text-cyan-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-sky-700 shadow-xs dark:bg-cyan-500/20 dark:text-cyan-200'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               未解答も含む ({missedItems.length})
@@ -246,22 +244,21 @@ export function BattleResult({
         </div>
 
         {displayedItems.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 rounded-xl bg-slate-950/70 py-8 text-center ring-1 ring-slate-800">
-            <Sparkles className="h-6 w-6 text-emerald-400" />
-            <p className="text-sm font-semibold text-slate-200">
+          <div className="flex flex-col items-center gap-2 rounded-xl bg-slate-50 py-8 text-center ring-1 ring-slate-200 dark:bg-slate-950/70 dark:ring-slate-800">
+            <Sparkles className="h-6 w-6 text-emerald-500 dark:text-emerald-400" />
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
               この対戦での取りこぼしはありません！
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               素晴らしい精度です。別の単元や文字パネル・記述入力にも挑戦しましょう。
             </p>
           </div>
         ) : (
           <>
-            {/* Bulk Action Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 p-3.5 ring-1 ring-slate-800">
-              <div className="text-xs text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-800">
+              <div className="text-xs text-slate-600 dark:text-slate-300">
                 表示中の <span className="font-mono font-bold">{displayedItems.length}</span> 問中、
-                <span className="font-mono font-bold text-cyan-300">
+                <span className="font-mono font-bold text-sky-600 dark:text-cyan-300">
                   {unregisteredIds.length}
                 </span>{' '}
                 問が未登録です。
@@ -272,7 +269,7 @@ export function BattleResult({
                   type="button"
                   disabled={unregisteredIds.length === 0}
                   onClick={handleBulkRegister}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
                 >
                   {bulkSaved || unregisteredIds.length === 0 ? (
                     <>
@@ -293,7 +290,7 @@ export function BattleResult({
                   <button
                     type="button"
                     onClick={onStartSoloReview}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 px-4 py-2 text-xs font-bold text-emerald-200 ring-1 ring-emerald-500/40 transition hover:bg-emerald-500/30"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-100 dark:bg-emerald-500/20 dark:text-emerald-200 dark:ring-emerald-500/40 dark:hover:bg-emerald-500/30"
                   >
                     <BookOpen className="h-4 w-4" />
                     <span>復習リストでソロ学習を開始 ({reviewList.length}問)</span>
@@ -302,7 +299,6 @@ export function BattleResult({
               </div>
             </div>
 
-            {/* Individual Question Cards */}
             <ul className="space-y-3">
               {displayedItems.map((item) => {
                 const q = getQuestionById(item.questionId);
@@ -312,7 +308,7 @@ export function BattleResult({
                 return (
                   <li
                     key={q.id}
-                    className="rounded-xl bg-slate-950/90 p-4 ring-1 ring-slate-800"
+                    className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/80 dark:bg-slate-950/90 dark:ring-slate-800"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1 space-y-1.5">
@@ -320,8 +316,8 @@ export function BattleResult({
                           <span
                             className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold ${
                               item.reason === 'wrong'
-                                ? 'bg-rose-500/20 text-rose-300'
-                                : 'bg-slate-800 text-slate-300'
+                                ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
+                                : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                             }`}
                           >
                             {item.reason === 'wrong' ? (
@@ -333,17 +329,17 @@ export function BattleResult({
                               '未解答 / 先取され'
                             )}
                           </span>
-                          <span className="text-[11px] font-medium text-slate-400">
+                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                             {q.unit} (p.{q.page})
                           </span>
                         </div>
-                        <p className="text-sm font-medium leading-relaxed text-slate-200">
+                        <p className="text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200">
                           {q.question}
                         </p>
-                        <div className="text-sm font-bold text-emerald-300">
+                        <div className="text-sm font-bold text-emerald-700 dark:text-emerald-300">
                           正解: {q.answer}
                         </div>
-                        <p className="text-xs leading-relaxed text-slate-400">
+                        <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                           {q.explanation}
                         </p>
                       </div>
@@ -357,8 +353,8 @@ export function BattleResult({
                         }
                         className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition ${
                           registered
-                            ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30 hover:bg-rose-500/15 hover:text-rose-300 hover:ring-rose-500/30'
-                            : 'bg-slate-800 text-slate-200 ring-1 ring-slate-700 hover:bg-cyan-500/20 hover:text-cyan-200 hover:ring-cyan-400/50'
+                            ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-rose-50 hover:text-rose-700 hover:ring-rose-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30 dark:hover:bg-rose-500/15 dark:hover:text-rose-300 dark:hover:ring-rose-500/30'
+                            : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-sky-50 hover:text-sky-700 hover:ring-sky-300 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-cyan-500/20 dark:hover:text-cyan-200 dark:hover:ring-cyan-400/50'
                         }`}
                       >
                         {registered ? (
